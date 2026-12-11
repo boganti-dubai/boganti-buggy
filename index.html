@@ -31,6 +31,61 @@
       const fallback = setTimeout(finish, 2500);
     })();
   </script>
+  <script>
+    (() => {
+      const groupHebrewHalfHourPrices = root => {
+        root.querySelectorAll('.bs[lang="he"] .card .price').forEach(price => {
+          const amount = price.firstElementChild;
+          const currency = amount?.nextSibling;
+          const duration = currency?.nextSibling;
+          if (amount?.tagName !== 'B' || currency?.nodeType !== Node.TEXT_NODE ||
+              currency.textContent.trim() !== 'AED' || duration?.tagName !== 'SPAN' ||
+              duration.textContent.trim() !== '30 \u05d3\u05e7\u05d5\u05ea') return;
+          const money = document.createElement('bdi');
+          money.dir = 'ltr';
+          money.style.whiteSpace = 'nowrap';
+          price.insertBefore(money, amount);
+          currency.textContent = ' AED';
+          money.append(amount, currency);
+          const period = document.createElement('bdi');
+          period.dir = 'rtl';
+          period.style.whiteSpace = 'nowrap';
+          period.style.marginInlineStart = '0.65em';
+          duration.before(document.createTextNode(' '), period);
+          period.append(duration);
+        });
+        const hebrewPage = root.querySelector('.bs[lang="he"]');
+        if (!hebrewPage) return;
+        const freePickup = 'איסוף חינם מהמלון בהזמנות של 3 שעות ומעלה';
+        const shortPickup = 'איסוף מהמלון בהזמנות של פחות מ-3 שעות עולה 450 AED.';
+        const pickup = hebrewPage.querySelector('#pickup');
+        const pickupText = pickup?.querySelector('p');
+        if (pickupText?.textContent.includes('3 שעות ומעלה')) {
+          pickupText.textContent = `אנחנו אוספים אתכם מהמלון לנקודת המפגש ומחזירים אחרי הנסיעה. ${freePickup}. ${shortPickup} נקודת המפגש נשלחת בוואטסאפ לאחר ההזמנה והתשלום.`;
+        }
+        hebrewPage.querySelectorAll('details').forEach(detail => {
+          if (detail.querySelector('summary')?.textContent !== 'האם יש איסוף מהמלון?') return;
+          const answer = detail.querySelector('p');
+          if (answer?.textContent.includes('3 שעות ומעלה')) {
+            answer.textContent = `כן. אנחנו אוספים אתכם מהמלון לנקודת המפגש ומחזירים אחרי הנסיעה. ${freePickup}. ${shortPickup}`;
+          }
+        });
+        const text = document.createTreeWalker(hebrewPage, NodeFilter.SHOW_TEXT);
+        while (text.nextNode()) {
+          const node = text.currentNode;
+          const grouped = node.data.replaceAll('איסוף חינם מהמלון מ-3 שעות', freePickup).replace(/\b(30) (\u05d3\u05e7\u05d5\u05ea)|\b(3) (\u05e9\u05e2\u05d5\u05ea)(?: \u05d5\u05de\u05e2\u05dc\u05d4)?/g,
+            (match) => match.replaceAll(' ', '\u00a0'));
+          if (grouped !== node.data) node.data = grouped;
+        }
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        const root = document.getElementById('root');
+        if (!root) return;
+        new MutationObserver(() => groupHebrewHalfHourPrices(root)).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['lang'] });
+        groupHebrewHalfHourPrices(root);
+      }, { once: true });
+    })();
+  </script>
   <script type="module" crossorigin src="./index-DJ1CKvqd.js"></script>
   <link rel="stylesheet" crossorigin href="./index-BAPoXUnW.css">
 <style>
