@@ -6,6 +6,31 @@
 <meta property="og:title" content="Boganti desert buggy rides in Dubai"><meta property="og:type" content="website"><meta property="og:url" content="https://buggy.boganti.com/">
 <meta property="og:description" content="Desert buggy, quad and dune rides in Dubai. Book on WhatsApp.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Boganti Desert Buggy Rentals", "url": "https://buggy.boganti.com/", "telephone": "+971505181404", "areaServed": "Dubai, United Arab Emirates", "description": "Desert buggy, quad and dune rides in Dubai with guide, goggles and fuel included. Free hotel pickup for 3+ hour bookings. Book on WhatsApp.", "sameAs": ["https://www.instagram.com/canamdxb"]}</script>
+  <script>
+    (() => {
+      if (new URLSearchParams(location.search).get('lang') !== 'he') return;
+      const style = document.createElement('style');
+      style.textContent = '#root { visibility: hidden; }';
+      document.head.appendChild(style);
+      let requested = false;
+      const finish = () => {
+        observer.disconnect();
+        clearTimeout(fallback);
+        style.remove();
+      };
+      const observer = new MutationObserver(() => {
+        const activePage = document.querySelector('#root .bs');
+        if (activePage?.lang === 'he') { finish(); return; }
+        const hebrew = document.querySelector('#root .bs-nav a:nth-child(3)');
+        if (!requested && hebrew?.textContent === '\u05e2\u05d1\u05e8\u05d9\u05ea') {
+          requested = true;
+          hebrew.click();
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['lang'] });
+      const fallback = setTimeout(finish, 2500);
+    })();
+  </script>
   <script type="module" crossorigin src="./index-DJ1CKvqd.js"></script>
   <link rel="stylesheet" crossorigin href="./index-BAPoXUnW.css">
 <style>
